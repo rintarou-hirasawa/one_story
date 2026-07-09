@@ -14,7 +14,11 @@
 
   <header class="site-header">
     <div class="wrap header-top">
-      <span class="header-top__spacer" aria-hidden="true"></span>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list" aria-label="メニュー">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
       <a class="site-logo" href="#top" aria-label="One Story ホーム">
         <img
           src="images/logo.png"
@@ -32,7 +36,6 @@
     </div>
     <hr class="nav-line" />
     <nav class="site-nav wrap" aria-label="サイト">
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav-list">メニュー</button>
       <ul id="primary-nav-list" class="nav-list">
         <li><a class="is-active" href="#about">About</a></li>
         <li><a href="private-support.html">個別サポート</a></li>
