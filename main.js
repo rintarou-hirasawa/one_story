@@ -50,8 +50,33 @@
   if (form && done) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      done.classList.add("is-visible");
-      form.reset();
+      if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+        if (typeof form.reportValidity === "function") form.reportValidity();
+        return;
+      }
+      var submitBtn = form.querySelector("button[type=submit]");
+      if (submitBtn) submitBtn.disabled = true;
+
+      var data = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: data,
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("送信に失敗しました");
+          done.textContent = "ありがとうございました。お問合せを承りました。";
+          done.classList.add("is-visible");
+          form.reset();
+        })
+        .catch(function () {
+          done.textContent =
+            "送信に失敗しました。お手数ですが時間をおいて再度お試しください。";
+          done.classList.add("is-visible");
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   }
 })();
