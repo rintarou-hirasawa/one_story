@@ -1122,6 +1122,85 @@ a:hover {
   left: 0;
 }
 
+/* —— Consulting page —— */
+.subpage-eyebrow {
+  font: italic normal normal clamp(1.9rem, 4vw, 2.8rem) / 1 "adobe-caslon-w01-smbd", serif;
+  text-align: center;
+  color: var(--color-15);
+  letter-spacing: 0.02em;
+  margin: 0 0 10px;
+}
+
+.prose .works-subhead {
+  font: var(--font-heading-sm);
+  font-size: 1.1rem;
+  text-align: left;
+  color: var(--color-15);
+  margin: 34px 0 10px;
+  padding-left: 14px;
+  border-left: 3px solid var(--color-18);
+  line-height: 1.5;
+}
+
+.prose .works-subhead:first-child {
+  margin-top: 0;
+}
+
+.message-section {
+  background: #eef5f0;
+  padding: 48px 0 56px;
+}
+
+.message-section .block-heading,
+.message-section .title-divider {
+  text-align: center;
+}
+
+.works-box {
+  max-width: 620px;
+  margin: 6px auto 0;
+  background: #e9f3ec;
+  padding: 30px clamp(20px, 5vw, 40px);
+}
+
+.works-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.works-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(65, 65, 65, 0.14);
+}
+
+.works-list li:first-child {
+  padding-top: 0;
+}
+
+.works-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.works-client {
+  font: var(--font-body-ja);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--color-15);
+  min-width: 140px;
+}
+
+.works-detail {
+  font: var(--font-body-ja);
+  font-size: 14px;
+  color: var(--color-14);
+}
+
 /* Footer */
 .site-footer {
   padding: 32px var(--header-pad) 48px;
