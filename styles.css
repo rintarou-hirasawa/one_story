@@ -877,8 +877,10 @@ a:hover {
 }
 
 .subpage-intro {
-  text-align: left;
+  max-width: 880px;
+  text-align: center;
   margin: 0 auto;
+  line-height: 1.95;
 }
 
 .subpage-intro p {
@@ -898,30 +900,37 @@ a:hover {
   padding-top: 8px;
 }
 
-.consult-grid {
+.consult-box {
   background: #fbf1ec;
-  padding: 40px clamp(20px, 5vw, 56px);
-  display: grid;
-  gap: 30px 48px;
-  grid-template-columns: 1fr 1fr;
+  padding: 44px clamp(20px, 5vw, 40px);
+  margin-top: 6px;
 }
 
-@media (max-width: 700px) {
-  .consult-grid {
-    grid-template-columns: 1fr;
-  }
+.consult-inner {
+  max-width: 620px;
+  margin: 0 auto;
 }
 
-.consult-label {
+.consult-cat {
+  margin-bottom: 30px;
+}
+
+.consult-cat:last-child {
+  margin-bottom: 0;
+}
+
+.consult-section .consult-label {
   display: inline-block;
   background: #d8c3aa;
   color: #fff;
   font: var(--font-body-ja);
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  padding: 5px 22px;
-  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  padding: 4px 20px;
+  margin: 0 0 12px;
   font-weight: normal;
+  border-radius: 2px;
 }
 
 .consult-cat ul {
@@ -974,16 +983,18 @@ a:hover {
   grid-column: 1 / -1;
 }
 
-.price-label {
+.price-section .price-label {
   display: inline-block;
   background: #8fc7a2;
   color: #fff;
   font: var(--font-body-ja);
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  padding: 5px 20px;
-  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  padding: 4px 20px;
+  margin: 0 0 12px;
   font-weight: normal;
+  border-radius: 2px;
 }
 
 .price-box p {
