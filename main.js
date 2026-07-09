@@ -3,11 +3,24 @@
   var toggle = document.querySelector(".nav-toggle");
   var dropdownParents = document.querySelectorAll(".nav-item--dropdown .nav-parent");
 
+  function closeMenu() {
+    if (nav) nav.classList.remove("is-open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+    dropdownParents.forEach(function (btn) {
+      var li = btn.closest(".nav-item--dropdown");
+      if (li) li.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+    });
+  }
+
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
-      nav.classList.toggle("is-open");
-      var open = nav.classList.contains("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (nav.classList.contains("is-open")) {
+        closeMenu();
+      } else {
+        nav.classList.add("is-open");
+        toggle.setAttribute("aria-expanded", "true");
+      }
     });
   }
 
@@ -17,6 +30,15 @@
         e.preventDefault();
         var li = btn.closest(".nav-item--dropdown");
         if (li) li.classList.toggle("is-open");
+      }
+    });
+  });
+
+  // メニュー内のリンクをタップしたら（同一ページ内リンクでも）ハンバーガーを閉じる
+  document.querySelectorAll(".nav-list a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        closeMenu();
       }
     });
   });
